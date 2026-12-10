@@ -1,13 +1,40 @@
-var WelcomeTabCounter = 1;
-var WelcomeTab = true;
-
-function RemoveFooterWelcomeApp() { 
-var Tab = document.querySelector("#FooterWelcomeApp");
-    Tab.style.display = "none"
-    WelcomeTab = false;
+function RemoveFooterWelcomeApp() {
+  var Tab = document.querySelector("#FooterWelcomeApp");
+  Tab.style.display = "none"
 }
 
+function RemoveFooterCreditApp() {
+  var Tab = document.querySelector("#FooterCreditApp");
+  Tab.style.display = "none"
+}
+
+
 RemoveFooterWelcomeApp();
+RemoveFooterCalculatorApp();
+RemoveFooterCreditApp();
+
+
+function OpenFooterWelcomeApp() {
+  var Tab = document.querySelector("#FooterWelcomeApp");
+  Tab.style.display = "flex"
+}
+
+function OpenFooterCreditApp() {
+  var Tab = document.querySelector("#FooterCreditApp");
+  Tab.style.display = "flex"
+}
+
+/*************************************************************************/
+
+var WelcomeTabCounter = 1;
+
+var WelcomeOpenTabs = 0;
+
+function RemoveFooterOnlyWhenNoTabWelcome() {
+  if (WelcomeOpenTabs <= 0) {
+    RemoveFooterWelcomeApp();
+  }
+}
 
 const WelcomeTabTemplate = document.querySelector("#WelcomeTabTemplate");
 
@@ -18,7 +45,6 @@ const WelcomeTabPage = WelcomeTabTemplate
 WelcomeTabTemplate.remove();
 
 function OpenWelcomeTab() {
-  WelcomeTab = true;
 
   const WelcomeTab = WelcomeTabPage.cloneNode(true);
 
@@ -28,27 +54,42 @@ function OpenWelcomeTab() {
 
   CloseButton.onclick = function () {
     WelcomeTab.remove();
-    RemoveFooterWelcomeApp();
+    WelcomeOpenTabs--;
+    RemoveFooterOnlyWhenNoTabWelcome();
   };
 
   document.body.appendChild(WelcomeTab);
 
   dragElement(WelcomeTab);
 
-  if (WelcomeTab) {
-    var Tab = document.querySelector("#FooterWelcomeApp");
-    Tab.style.display = "flex"
-  }
+  WelcomeOpenTabs++;
+  OpenFooterWelcomeApp();
 
   WelcomeTabCounter++;
 }
 
 
-
-
 /****************************************************/
-
 var CalculatorTabCounter = 1;
+
+var CalculatorOpenTabs = 0;
+
+function RemoveFooterCalculatorApp() {
+  var Tab = document.querySelector("#FooterCalculatorApp");
+  Tab.style.display = "none"
+}
+
+function RemoveFooterOnlyWhenNoTabCalculator() {
+  if (CalculatorOpenTabs <= 0) {
+    RemoveFooterCalculatorApp();
+  }
+}
+
+function OpenFooterCalculatorApp() {
+  var Tab = document.querySelector("#FooterCalculatorApp");
+  Tab.style.display = "flex"
+}
+
 
 const CalculatorTabTemplate = document.querySelector("#CalculatorTabTemplate");
 
@@ -68,11 +109,16 @@ function OpenCalculatorTab() {
 
   CloseButton.onclick = function () {
     CalculatorTab.remove();
+    CalculatorOpenTabs--;
+    RemoveFooterOnlyWhenNoTabCalculator()
   };
 
   document.body.appendChild(CalculatorTab);
 
   dragElement(CalculatorTab);
+
+  CalculatorOpenTabs++;
+  OpenFooterCalculatorApp();
 
   CalculatorTabCounter++;
 }
@@ -80,6 +126,14 @@ function OpenCalculatorTab() {
 /****************************************************/
 
 var CreditTabCounter = 1;
+
+var CreditOpenTabs = 0;
+
+function RemoveFooterOnlyWhenNoTabCredit() {
+  if (CreditOpenTabs <= 0) {
+    RemoveFooterCreditApp();
+  }
+}
 
 const CreditTabTemplate = document.querySelector("#CreditTabTemplate");
 
@@ -99,11 +153,16 @@ function OpenCreditTab() {
 
   CloseButton.onclick = function () {
     CreditTab.remove();
+    CreditOpenTabs--;
+    RemoveFooterOnlyWhenNoTabCredit();
   };
 
   document.body.appendChild(CreditTab);
 
   dragElement(CreditTab);
+
+  CreditOpenTabs++;
+  OpenFooterCreditApp();
 
   CreditTabCounter++;
 }
