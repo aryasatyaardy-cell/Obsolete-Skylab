@@ -1,10 +1,14 @@
-# xX_Obsolete_Sky_Lab_Xx
+# Obsolete SkyLab
 
 Soo, initially, I'm bored and made this simulation website, I want to make this initially for the nasa space app challenge but the hackaton timeline is conflicting with my exam, so I just improved this website indepentdenly, that's why I ship it in HackClub!
 
 I've only finished the framework, like app, taskbar, top bar, loading screen, and some apps
 
 This project is still a work in progress, so there might be some features that are incomplete or subject to change.
+
+## Note to Phantom reviewer!
+I initially want to ship this for stardance, but its ended now and I haven't ship it there, the reason that there's not much commit here in Git is because I update devlog directly on stardance, you can go to this link where I've recap all the updates as proof this project is made after the august mark
+[Obsolete SkyLab DevLog]()
 
 ## Features
 
