@@ -8,6 +8,7 @@ This project is still a work in progress, so there might be some features that a
 
 ## Note to Phantom reviewer!
 I initially want to ship this for stardance, but its ended now and I haven't ship it there, the reason that there's not much commit here in Git is because I update devlog directly on stardance, you can go to this link where I've recap all the updates as proof this project is made after the august mark
+
 [Obsolete SkyLab DevLog]()
 
 ## Features
